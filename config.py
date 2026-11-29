@@ -6,7 +6,7 @@ def _env(key: str, default: str) -> str:
     return val.strip() if val else default
 
 
-BOT_TOKEN = _env("BOT_TOKEN", "9274352510:AAH32vhfrSkQ7H9YhM9nkNT0QVsi3TQZoNU")
+BOT_TOKEN = _env("BOT_TOKEN", "9225285092:AAG9I7FwxhWfOvTsc1lodAfko1B4s_FVS5A")
 ADMIN_ID = int(_env("ADMIN_ID", "8921757085"))
 
 FORCE_CHANNEL = _env("FORCE_CHANNEL", "@KaluaApiStore")
@@ -18,6 +18,8 @@ UPI_HOLDER = _env("UPI_HOLDER", "Satyam Sahni")
 
 FREE_CREDITS = int(_env("FREE_CREDITS", "5"))
 SEARCH_COST = int(_env("SEARCH_COST", "1"))
+MIN_CUSTOM_INR = int(_env("MIN_CUSTOM_INR", "20"))
+INR_PER_CREDIT = float(_env("INR_PER_CREDIT", "1.5"))
 DB_PATH = _env("DB_PATH", "bot_data.json")
 REQUEST_TIMEOUT = int(_env("REQUEST_TIMEOUT", "25"))
 
