@@ -1,8 +1,11 @@
 import html
 import io
 import json
+import os
+import threading
 import time
 import urllib.parse
+from http.server import BaseHTTPRequestHandler, HTTPServer
 import requests
 import telebot
 from telebot import types
@@ -597,7 +600,28 @@ def handle_text_input(message):
         run_lookup_job(message.chat.id, uid, svc_key, text_in)
 
 
+class _HealthHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-type", "text/plain; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(b"OK")
+
+    def do_HEAD(self):
+        self.send_response(200)
+        self.end_headers()
+
+    def log_message(self, format, *args):
+        return
+
+
+def _start_web_port():
+    port = int(os.getenv("PORT", "10000"))
+    HTTPServer(("0.0.0.0", port), _HealthHandler).serve_forever()
+
+
 if __name__ == "__main__":
+    threading.Thread(target=_start_web_port, daemon=True).start()
     while True:
         try:
             bot.infinity_polling(skip_pending=True, timeout=30, long_polling_timeout=25)
